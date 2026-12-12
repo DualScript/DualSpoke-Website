@@ -1,3 +1,4 @@
+import { Wordmark } from "../Wordmark";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -10,14 +11,10 @@ export const metadata: Metadata = {
 export default function PrivacyPolicy() {
   return (
     <>
-      <div className="orb orb-1" aria-hidden="true" />
-      <div className="orb orb-2" aria-hidden="true" />
-      <div className="orb orb-3" aria-hidden="true" />
-
       <nav
         className="sticky top-0 z-50 border-b backdrop-blur-md"
         style={{
-          background: "rgba(8, 13, 20, 0.8)",
+          background: "rgba(8, 13, 34, 0.9)",
           borderColor: "var(--border)",
         }}
       >
@@ -27,7 +24,7 @@ export default function PrivacyPolicy() {
             className="text-[15px] tracking-[0.08em] transition-colors duration-200 hover:text-[var(--accent)]"
             style={{ color: "var(--text)" }}
           >
-            DualSpoke
+            <Wordmark />
           </Link>
           <Link
             href="/"

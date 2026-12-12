@@ -2,6 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 :root {
+  --display-scale: 1;
   --accent: var(--cyan);
   --text: #f7f9ff;
   --border: var(--line);
@@ -17,6 +18,11 @@
   color-scheme: dark;
   scroll-behavior: smooth;
 }
+@media (min-width: 1024px) {
+  .home {
+    --display-scale: 0.94;
+  }
+}
 * {
   box-sizing: border-box;
 }
@@ -28,7 +34,7 @@ body {
   margin: 0;
 }
 .wrap {
-  width: min(86%, 1340px);
+  width: min(86%, calc(1340px * var(--display-scale)));
   margin: auto;
 }
 a,
@@ -65,10 +71,10 @@ header nav,
   justify-content: space-between;
 }
 .bar {
-  height: 88px;
+  height: calc(88px * var(--display-scale));
 }
 .logo {
-  width: clamp(215px, 18vw, 275px);
+  width: calc(clamp(215px, 18vw, 275px) * var(--display-scale));
   display: block;
 }
 header nav {
@@ -101,7 +107,7 @@ header nav {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: clamp(545px, 44vw, 732px);
+  min-height: calc(clamp(545px, 44vw, 732px) * var(--display-scale));
 }
 
 .intro {
@@ -148,7 +154,7 @@ h3 {
   background: var(--cyan);
   padding: 17px 29px;
   color: #031527;
-  margin-top: 33px;
+  margin-top: calc(33px * var(--display-scale));
   transition: background 0.2s;
 }
 .primary:hover {
@@ -231,11 +237,11 @@ small {
   grid-template-columns: 1fr 1fr;
   gap: 6%;
   align-items: center;
-  padding: 100px 0;
+  padding: calc(100px * var(--display-scale)) 0;
 }
 .split h2 {
   margin-top: 24px;
-  font-size: clamp(3rem, 4.9vw, 6rem);
+  font-size: calc(clamp(3rem, 4.9vw, 6rem) * var(--display-scale));
 }
 .split p + p {
   margin-top: 18px;
@@ -356,10 +362,10 @@ small {
   }
 }
 .portfolio {
-  padding: clamp(48px, 5vw, 80px) 0;
+  padding: calc(clamp(48px, 5vw, 80px) * var(--display-scale)) 0;
 }
 .portfolio h2 {
-  font-size: clamp(2.15rem, 3.5vw, 3.5rem);
+  font-size: calc(clamp(2.15rem, 3.5vw, 3.5rem) * var(--display-scale));
 }
 .home footer {
   background: #070c1d;
@@ -379,7 +385,7 @@ small {
 }
 .spotlight {
   margin-top: 30px;
-  padding: 48px 0;
+  padding: calc(48px * var(--display-scale)) 0;
   position: relative;
   display: flex;
   align-items: center;
@@ -396,7 +402,7 @@ small {
   z-index: -1;
 }
 .release h3 {
-  font-size: clamp(3.5rem, 6vw, 6.5rem);
+  font-size: calc(clamp(3.5rem, 6vw, 6.5rem) * var(--display-scale));
   line-height: 1.05;
   letter-spacing: -0.065em;
   margin: 12px 0;
@@ -436,13 +442,13 @@ small {
   grid-template-columns: 39% 1fr;
   gap: 4%;
   align-items: center;
-  padding: 28px 0;
+  padding: calc(28px * var(--display-scale)) 0;
 }
 .next + .next {
   border-top: 1px solid #26354f;
 }
 .next h4 {
-  font-size: clamp(1.45rem, 2.1vw, 2.1rem);
+  font-size: calc(clamp(1.45rem, 2.1vw, 2.1rem) * var(--display-scale));
   letter-spacing: -0.04em;
   margin: 0;
 }
@@ -492,11 +498,11 @@ small {
   }
 }
 .intro {
-  padding: 54px 0;
+  padding: calc(54px * var(--display-scale)) 0;
 }
 .intro h1 {
-  font-size: clamp(3.6rem, 5.65vw, 5.7rem);
-  margin: 22px 0;
+  font-size: calc(clamp(3.6rem, 5.65vw, 5.7rem) * var(--display-scale));
+  margin: calc(22px * var(--display-scale)) 0;
 }
 .intro p {
   max-width: min(40vw, 550px);

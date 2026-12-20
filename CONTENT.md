@@ -13,7 +13,7 @@ Nav: Products (#products), Our approach (#approach), Get in touch (#contact)
 ## Hero
 Kicker: Independent software company
 Headline: Built for professionals who need it done right. ("professionals" in cyan)
-Subtext: Purpose-built software tools for professionals with specific workflow problems. Not platforms. Not suites. One product, one problem, done well.
+Subtext: Purpose-built software tools for professionals with specific workflow problems. Not platforms. Not suites.
 Button: Explore products (#products)
 
 ## Products

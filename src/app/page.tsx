@@ -36,8 +36,7 @@ export default function Home() {
               </h1>
               <p>
                 Purpose-built software tools for professionals with specific
-                workflow problems. Not platforms. Not suites. One product, one
-                problem, done well.
+                workflow problems. Not platforms. Not suites.
               </p>
               <a className="primary" href="#products">
                 Explore products

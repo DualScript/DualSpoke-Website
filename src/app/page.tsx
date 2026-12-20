@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Wordmark } from "./Wordmark";
 import { Contact, Navigation } from "./Controls";
 import { Ribbon, Threads } from "./Artwork";
+
+// Homepage canonical; set here rather than in layout so the privacy page does not inherit it
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
 export default function Home() {
   return (
     <div className="home" id="top">

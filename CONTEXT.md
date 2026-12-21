@@ -30,8 +30,13 @@ Read this and CONTENT.md before changing the site. This file describes the site 
 - Desktop display scale: --display-scale 0.94 at 1024px and up; mobile unchanged
 - Logo: Wordmark component (src/app/Wordmark.tsx). Do not alter it
 
-## Motion and artwork (src/app/Artwork.tsx)
-- Ribbon: canvas animation in the hero, about 25 fps, pauses when off screen, honors prefers-reduced-motion, has a visible pause/play button
+## Motion and artwork (src/app)
+- Ribbon: canvas animation in the hero, about 25 fps, pauses when off screen or when the tab is hidden, honors prefers-reduced-motion, has a visible pause/play button
+- Artwork.tsx: Ribbon and Threads components, pause and visibility logic, worker startup and fallback
+- ribbon.worker.ts: draws the ribbon in a Web Worker with OffscreenCanvas so it never blocks the main thread
+- ribbon-draw.ts: drawRibbon, shared by the worker and the fallback. Change the ribbon's look here only
+- Fallback: if workers or OffscreenCanvas are unavailable, or the worker fails to load, the ribbon draws on the main thread
+- Keep ribbon drawing in the worker. On the main thread, desktop Lighthouse performance scored 70 instead of 100
 - Threads: static canvas behind the StencilMind spotlight
 - No animation libraries
 
@@ -49,6 +54,7 @@ Read this and CONTENT.md before changing the site. This file describes the site 
 
 ## Security
 - Headers in next.config.mjs: CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy
+- CSP: worker-src 'self' blob: is required by the ribbon worker. Do not add 'unsafe-eval' back; production does not need it
 - access-control-allow-origin: * is a Vercel platform default, not fixable in the repo
 
 ## Compliance rules for copy
